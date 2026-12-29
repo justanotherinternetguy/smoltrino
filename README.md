@@ -21,11 +21,12 @@ smoltrino is an even smaller compression of Neutrino-2 with a file size of 3.77G
 | **average** | 81.6 | **82.8** |
 | **points per GB** | **21.6** | 17.3 |
 
+- **reading test:** on 2,000 questions from MuSiQue, where the answer has to be put together from several paragraphs (or refused, if it isn't in there), smoltrino gets 1,369 right and Neutrino-2 gets 1,368. that is 68.45 % against 68.40 %, so no loss shown there.
 - **speed:** on an RTX 5070, a consumer graphics card, smoltrino runs at 139.4 tokens per second sustained, with single steps hitting 145.1. Neutrino-2 reaches 138.8 on the same card, with single steps at 142.5.
 - **memory:** smoltrino peaks at 4.72 GB while writing, where Neutrino-2 takes 5.77 GB in the same engine.
 - **what was changed:** much of the optimization comes from trimming experts from neutrino-2. i remove 34.4% of all expert units (685 of 3,072 experts are removed completely). 15.5% of the units inside the surviving experts are trimmed. there is no retraining and the weights that stay are bit-for-bit the same.
 
-the benchmarks are fixed subsets, so don't compare them with published scores. they ran in Fermion's engine (0.3.24) on the original file with the removed parts switched off.
+the benchmarks are fixed subsets, so don't compare them with published scores. the ones in the table ran in Fermion's engine (0.3.24) on the original file with the removed parts switched off. the reading test ran in smolcore.
 
 ## how to run
 
@@ -40,5 +41,7 @@ smolcore --model smoltrino/smoltrino.ncut3 --parallel 1
 ```
 
 then open http://127.0.0.1:8000 or use any OpenAI client.
+
+**new (december 29):** smolcore 0.5.0 reads prompts in about 36 % less time with smoltrino (2,019 tokens in 0.63 s, was 0.98 s) and writes 25 % faster at temperature .6. update with `pip install -U git+https://github.com/justanotherinternetguy/smolcore`. the model file has not changed.
 
 weights: [huggingface.co/interwebguy/smoltrino](https://huggingface.co/interwebguy/smoltrino). they are under the Fermion Community License 1.1, the same as Neutrino-2.
