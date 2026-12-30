@@ -4,7 +4,7 @@ inspired by neutrino-2's release i decided to compress neutrino even further and
 
 introducing smoltrino, achieving an intelligence density of 21.6 points per GB, where Neutrino-2 reaches 17.3.
 
-smoltrino is an even smaller compression of Neutrino-2 with a file size of 3.77GB, 18.65B weights (17.67B active), and scores just as well on benchmarks. i re-benchmark Neutrino-2 on my hardware as well to (hopefully) keep things as fair as possible. full writeup: [internetguy.dev/smoltrino.html](https://internetguy.dev/smoltrino.html)
+smoltrino is an even smaller compression of Neutrino-2 with a file size of 3.77GB, 18.65B weights (17.67B active), and scores close to it on most benchmarks. on MMLU-Pro it is 3 points behind. i re-benchmark Neutrino-2 on my hardware as well to (hopefully) keep things as fair as possible. full writeup: [internetguy.dev/smoltrino.html](https://internetguy.dev/smoltrino.html)
 
 
 ## highlights
@@ -25,6 +25,19 @@ smoltrino is an even smaller compression of Neutrino-2 with a file size of 3.77G
 - **speed:** on an RTX 5070, a consumer graphics card, smoltrino runs at 139.4 tokens per second sustained, with single steps hitting 145.1. Neutrino-2 reaches 138.8 on the same card, with single steps at 142.5.
 - **memory:** smoltrino peaks at 4.72 GB while writing, where Neutrino-2 takes 5.77 GB in the same engine.
 - **what was changed:** much of the optimization comes from trimming experts from neutrino-2. i remove 34.4% of all expert units (685 of 3,072 experts are removed completely). 15.5% of the units inside the surviving experts are trimmed. there is no retraining and the weights that stay are bit-for-bit the same.
+
+**bigger exams (added december 30):** i ran both models again on longer question lists, with up to 30,000 tokens of thinking:
+
+| correct answers, % | questions | smoltrino, 3.77 GB | Neutrino-2, 4.80 GB |
+|---|---|---|---|
+| MMLU-Pro | 1,500 | 75.5 | **78.5** |
+| MATH-500 | 500 | 94.6 | **95.8** |
+| IFEval | 541 | **91.5** | 90.8 |
+| MGSM, 11 languages | 2,750 | 89.3 | **90.0** |
+| GSM8K | 1,319 | 95.9 | 95.9 |
+| GPQA-Diamond, 198 questions in two orders | 396 | 66.7 | **67.7** |
+
+the MMLU-Pro gap is a real loss (108 questions lost, 63 gained, p = 0.0007). the 300 questions in the first table were too few to show it. the other gaps are small enough to be chance. some of the MATH and IFEval questions here also helped me compare earlier cuts, and GSM8K training questions helped choose what to cut.
 
 the benchmarks are fixed subsets, so don't compare them with published scores. the ones in the table ran in Fermion's engine (0.3.24) on the original file with the removed parts switched off. the reading test ran in smolcore.
 
